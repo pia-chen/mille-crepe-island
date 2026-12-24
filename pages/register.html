@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員註冊</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/member.css">
+</head>
+
+<body>
+  <header class="siteheader">
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Logo">
+      <div class="nav-logo-text">
+        <span class="logo-one">千層島</span>
+        <span class="logo-two">Mille-Crêpe</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首頁</a></li>
+      <li><a href="member.html">會員資料</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="login-card register-card">
+    <h1>會員註冊</h1>
+    <form id="registerForm">
+      <!-- 第一排：姓名與電話並排 -->
+      <div class="form-row">
+        <label>姓名：<input type="text" name="name" placeholder="請輸入姓名" required></label>
+        <label>電話：<input type="tel" name="phone" placeholder="請輸入手機號碼" required></label>
+      </div>
+
+      <!-- 第二排：信箱與密碼並排 -->
+      <div class="form-row">
+        <label>信箱：<input type="email" name="email" placeholder="請輸入電子信箱" required></label>
+        <label>密碼：<input type="password" name="password" placeholder="請輸入密碼" required></label>
+      </div>
+
+      <!-- 第三排：生日單獨 -->
+      <label>生日：<input type="date" name="birthday" required></label>
+
+      <!-- 第四排：地址留整行 -->
+      <label>地址：<input type="text" name="address" placeholder="請輸入寄送地址" required></label>
+
+      <div class="submit-row">
+        <button type="submit">Register</button>
+      </div>
+    </form>
+
+    <p id="msg"></p>
+    <p class="switch">
+      已經有帳號了？<a href="login.html">前往登入</a>
+    </p>
+  </main>
+  <script src="../js/member.js"></script>
+</body>
+</html>

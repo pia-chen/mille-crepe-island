@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>訂單成立</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+  <main class="cart-container">
+    <!-- 感謝與訂單摘要 -->
+    <section class="box success-header">
+      <h2>訂單已成立 <span class="sub-title">Order Complete</span></h2>
+      <p class="success-desc">感謝您在千層島訂購！我們已收到您的訂單，將盡快為您新鮮製作。</p>
+
+      <div class="order-summary">
+        <p><strong>訂單編號：</strong><span id="orderId">尚未產生</span></p>
+        <p><strong>下單時間：</strong><span id="orderDate">—</span></p>
+        <p><strong>訂單狀態：</strong><span class="order-status">處理中</span></p>
+      </div>
+    </section>
+
+    <!-- 購買人資訊 -->
+    <section class="box">
+      <h2>購買人資訊 <span class="sub-title">Buyer Information</span></h2>
+      <div class="detail-grid">
+        <p><strong>姓名：</strong><span id="buyerName">—</span></p>
+        <p><strong>電話：</strong><span id="buyerPhone">—</span></p>
+        <p><strong>Email：</strong><span id="buyerEmail">—</span></p>
+        <p><strong>生日：</strong><span id="buyerBirthday">—</span></p>
+        <p class="detail-wide"><strong>配送地址：</strong><span id="buyerAddress">—</span></p>
+      </div>
+    </section>
+
+    <!-- 商品明細 -->
+    <section class="box">
+      <h2>商品明細 <span class="sub-title">Order Items</span></h2>
+
+      <div id="orderItems" class="order-items">
+        <div class="order-item">
+          <div class="order-item-info">
+            <p class="order-item-name">原味法式千層蛋糕（6吋）</p>
+            <p class="order-item-spec">數量：1</p>
+          </div>
+          <p class="order-item-price">NT$ 680</p>
+        </div>
+      </div>
+
+      <div class="order-totals">
+        <p><span>商品小計</span><span id="orderSubtotal">NT$ 680</span></p>
+        <p><span>運費</span><span id="orderShipping">NT$ 160</span></p>
+        <p class="order-grand-total"><span>應付總額</span><span id="orderTotal">NT$ 840</span></p>
+      </div>
+
+      <div class="success-actions">
+        <a href="../index.html" class="btn-submit btn-link">回到首頁</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

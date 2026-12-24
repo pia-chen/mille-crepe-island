@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>購買人資訊 - 千層島</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+  <header class="siteheader">
+    <nav class="navbar">
+      <a href="../index.html" class="nav-logo">
+        <img src="../images/logo.png" alt="Logo">
+        <div class="nav-logo-text">
+          <span class="logo-one">千層島</span>
+          <span class="logo-two">Mille-Crêpe</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="member.html">會員資料</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cart-container">
+    <!-- 結帳步驟條：直接點上方步驟就能在兩頁之間來回切換 -->
+    <div class="steps">
+      <a href="cart.html" class="step">
+        <img src="../images/icons/numberone.png" alt="step 1" class="step-icon">
+        <span>購物車</span>
+      </a>
+      <!-- aria-current="page" 標示目前頁面 -->
+      <a href="checkout-info.html" class="step active" aria-current="page">
+        <img src="../images/icons/numbertwo.png" alt="step 2" class="step-icon">
+        <span>購買人資訊</span>
+      </a>
+    </div>
+
+    <section class="box">
+      <div class="info-top">
+        <h2>購買人資訊 <span class="sub-title">Buyer Information</span></h2>
+      </div>
+
+      <!-- 接後端 API 時，把 action 改成後端建立訂單的網址 -->
+      <form id="checkoutInfoForm" action="order-success.html" method="post">
+        
+        <div class="cgroup">
+          <label for="name">姓名 *</label>
+          <input type="text" id="name" name="name" placeholder="請輸入購買人姓名" autocomplete="name" required>
+        </div>
+
+        <div class="cgroup">
+          <label for="phone">電話 *</label>
+          <input type="tel" id="phone" name="phone" placeholder="請輸入聯絡電話" autocomplete="tel" required>
+        </div>
+
+        <div class="cgroup">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="請輸入電子信箱" autocomplete="email" required>
+        </div>
+
+        <div class="cgroup">
+          <label for="birthday">生日 *</label>
+          <input type="date" id="birthday" name="birthday" autocomplete="bday" required>
+        </div>
+
+        <!-- 使用 cgroupWide 保留較長寬度 -->
+        <div class="cgroup cgroupWide">
+          <label for="address">地址 *</label>
+          <input type="text" id="address" name="address" placeholder="請輸入寄送地址" autocomplete="street-address" required>
+        </div>
+
+        <div class="info-bottom">
+          <button type="submit" class="btn-submit">確認下單</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        千層島 Mille-Crêpe
+        <p>用一層層的手作溫度，牽起你的甜點日常。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="about.html">About</a>
+        <a href="https://www.instagram.com/yuucipe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 千層島 Mille-Crêpe. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

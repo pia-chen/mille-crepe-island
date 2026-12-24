@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品詳情</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/product.css">
+</head>
+
+<body>
+  <header class="detail-header">
+    <!-- 與首頁一致的 Logo 結構（因位於 pages/，圖片路徑需多一層 ../） -->
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Logo">
+      <div class="nav-logo-text">
+        <span class="logo-one">千層島</span>
+        <span class="logo-two">Mille-Crêpe</span>
+      </div>
+    </a>
+    <!-- #cakes 對應首頁千層口味區-->
+  <a href="../index.html#cakes" class="back-link">← 回甜點櫃逛逛</a>
+  </header>
+
+  <main class="detail-container">
+    <div id="product-detail" class="detail-layout">
+      <!-- 載入完成前顯示的占位提示 -->
+      <p>商品載入中⋯⋯</p>
+    </div>
+
+    <section class="review-section">
+      <div class="review-heading">
+        <p class="eyebrow">CUSTOMER VOICES</p>
+        <h2>甜點品嚐心得</h2>
+        <p>每一份分享，都是千層島繼續努力的理由。</p>
+      </div>
+      <div id="review-summary" class="review-summary"></div>
+      <div id="review-list" class="review-list"></div>
+
+      <form id="review-form" class="review-form">
+        <h3>留下你的評論</h3>
+        <label for="review-name">怎麼稱呼你？</label>
+        <input id="review-name" name="name" maxlength="20" placeholder="請輸入暱稱" required>
+        <label>給這款蛋糕幾顆星？</label>
+        <div class="star-picker" id="star-picker" role="radiogroup" aria-label="選擇星級">
+          <button type="button" data-rating="1" aria-label="1 星">★</button>
+          <button type="button" data-rating="2" aria-label="2 星">★</button>
+          <button type="button" data-rating="3" aria-label="3 星">★</button>
+          <button type="button" data-rating="4" aria-label="4 星">★</button>
+          <button type="button" data-rating="5" aria-label="5 星">★</button>
+        </div>
+        <label for="review-content">分享品嚐感想</label>
+        <textarea id="review-content" name="content" rows="4" maxlength="300" placeholder="例如：餅皮很細緻，奶油吃起來很清爽⋯⋯"
+          required></textarea>
+        <button class="submit-review" type="submit">送出評論</button>
+        <p id="review-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 千層島 MILLE ISLAND</footer>
+  <script src="../js/products.js"></script>
+  <script src="../js/product-detail.js"></script>
+</body>
+
+</html>

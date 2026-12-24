@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>千層島 Mille-Crêpe｜手作日系千層蛋糕</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- 導覽列OK -->
+  <header class="siteheader">
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Logo">
+      <div class="nav-logo-text">
+        <span class="logo-one">千層島</span>
+        <span class="logo-two">Mille-Crêpe</span>
+      </div>
+    </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#cakes">全部口味</a></li>
+        <li><a href="#events">促銷活動</a></li>
+        <li><a href="pages/about.html">關於我們</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <form class="search-form" id="searchForm">
+          <input type="text" id="searchInput" placeholder="搜尋口味...">
+          <button type="submit">🔍</button>
+        </form>
+        <a href="pages/login.html" class="icon">會員</a>
+        <a href="pages/cart.html" class="icon">
+          購物車 <span class="count" id="count">0</span>
+        </a>
+        <button class="hamburger" id="hamburgerBtn">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 首頁輪播廣告 -->
+    <section class="hero-carousel" id="heroCarousel">
+      <div class="carousel-track" id="carouselTrack">
+        <a href="#cakes" class="carousel-slide">
+          <img src="images/banners/banner-1.jpg" alt="Have a Sweet Day 減糖鮮奶油 6 種島嶼風味">
+        </a>
+        <a href="pages/register.html" class="carousel-slide">
+          <img src="images/banners/banner-2.jpg" alt="冬日限定草莓千層季，新會員首購優惠">
+        </a>
+        <a href="#events" class="carousel-slide">
+          <img src="images/banners/banner-3.jpg" alt="新春限定，層層好運來">
+        </a>
+      </div>
+      <button type="button" id="carouselPrev" class="carousel-btn prev" aria-label="上一張">
+        <img src="images/paw.png" alt="上一張">
+      </button>
+      <button type="button" id="carouselNext" class="carousel-btn next" aria-label="下一張">
+        <img src="images/paw.png" alt="下一張">
+      </button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- 促銷活動 -->
+    <section class="section-block" id="events">
+      <div class="section-header">
+        <h2>促銷活動專區</h2>
+        <p>季節限定優惠與節日禮盒，陪你度過每個值得慶祝的日子</p>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-card">
+          <img src="images/events/event-1.jpg" alt="滿額免運優惠">
+          <div class="event-card-body">
+            <span class="event-tag">全館優惠</span>
+            <h3>滿 NT$2,000 享低溫免運</h3>
+            <p>即日起凡購買千層蛋糕或加購禮盒，單筆滿額即享冷凍宅配免運。</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <img src="images/events/event-2.jpg" alt="生日慶祝組合">
+          <div class="event-card-body">
+            <span class="event-tag">慶生企劃</span>
+            <h3>壽星加購禮盒 85 折</h3>
+            <p>當月壽星購買任一口味，加購質感禮盒與造型蠟燭享專屬優惠。</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <img src="images/events/event-3.jpg" alt="雙口味午茶組合">
+          <div class="event-card-body">
+            <span class="event-tag">限時組合</span>
+            <h3>茶香雙享組現折 $120</h3>
+            <p>一次帶走抹茶與焙茶千層，最適合週末午後與親友分享。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 精選千層口味（已對齊組員 2 的 filter.js） -->
+    <section class="section-block" id="cakes">
+      <div class="section-header">
+        <h2>精選千層口味</h2>
+        <p>點擊分類瀏覽經典、茶香與水果系列</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">全部口味</button>
+        <button class="filter-btn" data-category="classic">經典系列</button>
+        <button class="filter-btn" data-category="tea">茶香系列</button>
+        <button class="filter-btn" data-category="fruit">水果系列</button>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        千層島 Mille-Crêpe
+        <p>用一層層的手作溫度，牽起你的甜點日常。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="pages/about.html">About</a>
+        <a href="https://www.instagram.com/yuucipe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 千層島 Mille-Crêpe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS 載入順序：先資料(products) → 再篩選(filter) → 最後共用功能(main) -->
+  <script src="js/products.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

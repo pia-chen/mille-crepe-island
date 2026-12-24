@@ -1,0 +1,50 @@
+<!-- ok -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>購買人訊息</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/member.css">
+</head>
+<body>
+  <header class="siteheader">
+    <nav class="navbar">
+      <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Logo">
+      <div class="nav-logo-text">
+        <span class="logo-one">千層島</span>
+        <span class="logo-two">Mille-Crêpe</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首頁</a></li>
+      <li><a href="member.html">會員資料</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- 對應member.css -->
+  <main class="login-card">
+    <h1>會員登入</h1>
+    <form id="loginForm">
+      <!-- placeholder 欄位內的提示，輸入時自動消失 -->
+<label>信箱：<input type="email" name="email" placeholder="請輸入電子信箱" required></label><br>
+<label>密碼：<input type="password" name="password" placeholder="請輸入密碼" required></label>
+      <div class="submit-row">
+      <button type="submit">Login</button></div>
+    </form>
+    <p id="msg"></p>
+    <p class="switch">
+      還沒有帳號嗎？<a href="register.html">立即註冊</a>
+    </p>
+  </main>
+  <!-- 卡片與底部裝飾間的歡迎詞 -->
+  <p class="welcome">Welcome to Mille-Crêpe Island!</p>
+
+  <script src="../js/member.js"></script>
+</body>
+</html>

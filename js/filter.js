@@ -1,0 +1,106 @@
+// 首頁商品網格容器與分類篩選按鈕
+var productGrid = document.getElementById("product-grid");
+var filterButtons = document.querySelectorAll(".filter-btn");
+
+// 圖片載入失敗時的備用圖
+var FALLBACK_IMG = "https://placehold.co/700x500/f0e5d8/80634e?text=MILLE+ISLAND";
+
+// 口味關鍵字與對應的 CSS class
+var FLAVORS = [
+  { word: "宇治抹茶", className: "flavor-matcha" },
+  { word: "經典巧克力", className: "flavor-chocolate" },
+  { word: "經典原味香草", className: "flavor-vanilla" },
+  { word: "濃郁焙茶", className: "flavor-hojicha" },
+  { word: "繽紛綜合水果", className: "flavor-fruit" },
+  { word: "戀戀草莓", className: "flavor-strawberry" }
+];
+
+// 把商品名稱裡的口味字包進 span，方便放大與變色
+function highlightFlavor(name) {
+  var text = name || "";
+  var i = 0;
+
+  while (i < FLAVORS.length) {
+    var word = FLAVORS[i].word;
+    var className = FLAVORS[i].className;
+
+    if (text.indexOf(word) !== -1) {
+      return text.replace(word, '<span class="flavor-highlight ' + className + '">' + word + "</span>");
+    }
+    i = i + 1;
+  }
+
+  return text;
+}
+
+// 渲染首頁商品卡片
+function renderProducts(category) {
+  if (!productGrid || typeof PRODUCTS === "undefined") {
+    return;
+  }
+
+  if (!category) {
+    category = "all";
+  }
+
+  // 篩選商品
+  var list = [];
+  if (category === "all") {
+    list = PRODUCTS;
+  } else {
+    for (var i = 0; i < PRODUCTS.length; i = i + 1) {
+      if (PRODUCTS[i].category === category) {
+        list.push(PRODUCTS[i]);
+      }
+    }
+  }
+
+  // 沒找到商品時的提示
+  if (list.length === 0) {
+    productGrid.innerHTML = "<p>目前沒有符合此分類的商品。</p>";
+    return;
+  }
+
+  // 拼出卡片 HTML
+  var html = "";
+  for (var j = 0; j < list.length; j = j + 1) {
+    var item = list[j];
+    var titleHtml = highlightFlavor(item.name);
+    var desc = item.short ? item.short : (item.description ? item.description : "");
+    var categoryText = item.categoryName ? item.categoryName : item.category;
+    var imgSrc = item.front ? item.front : FALLBACK_IMG;
+
+    html = html +
+      '<article class="product-card">' +
+        '<a href="pages/product-detail.html?id=' + item.id + '" class="product-img-wrap">' +
+          '<img src="' + imgSrc + '" alt="' + item.name + '" loading="lazy" ' +
+            'onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+        '</a>' +
+        '<div class="product-card-body">' +
+          '<span class="product-category">' + categoryText + '</span>' +
+          '<h3>' + titleHtml + '</h3>' +
+          '<p>' + desc + '</p>' +
+          '<div class="product-card-bottom">' +
+            '<span class="price">NT$ ' + item.price + '</span>' +
+            '<a class="detail-link" href="pages/product-detail.html?id=' + item.id + '">查看商品 →</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  productGrid.innerHTML = html;
+}
+
+// 分類按鈕點擊事件
+for (var k = 0; k < filterButtons.length; k = k + 1) {
+  filterButtons[k].addEventListener("click", function () {
+    for (var m = 0; m < filterButtons.length; m = m + 1) {
+      filterButtons[m].classList.remove("active");
+    }
+    this.classList.add("active");
+    renderProducts(this.dataset.category);
+  });
+}
+
+// 預設顯示全部商品
+renderProducts("all");

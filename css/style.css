@@ -1,0 +1,508 @@
+/* 基本重設 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Serif TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background-color: #FAF5ED;
+  color: #4A3525;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 導覽列 */
+.siteheader {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #FFFDF9;
+  border-bottom: 1px solid #EBDCCB;
+}
+
+.navbar {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.nav-logo:hover img {
+  transform: scale(1.5);
+}
+
+/* 中文與英文上下排列 */
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-one {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo-two {
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  color: #7A6352;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  margin-right: auto;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 800px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #7A6352;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background-color: #EBDCCB;
+  color: #4A3525;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid #EBDCCB;
+  border-radius: 999px;
+  background-color: #FAF5ED;
+}
+
+.search-form input {
+  width: 140px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: #4A3525;
+  font-size: 14px;
+}
+
+.search-form button {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 800px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #7A6352;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon:hover {
+  background-color: #EBDCCB;
+  color: #4A3525;
+}
+
+.count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: #B08968;
+  color: #FFFDF9;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger {
+  display: none;
+  border: none;
+  background-color: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* 首頁輪播 */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(74, 53, 37, 0.08);
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transform: translateX(0%);
+  transition: transform 0.5s ease;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  position: relative;
+  display: block;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  position: absolute;
+  left: 32px;
+  bottom: 32px;
+  max-width: 420px;
+  padding: 16px 24px;
+  background-color: #FFFDF9;
+  border: 1px solid #EBDCCB;
+  border-radius: 12px;
+}
+
+.carousel-caption h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.carousel-caption p {
+  font-size: 14px;
+  color: #7A6352;
+}
+
+/* 貓咪肉球輪播按鈕 */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border: 1px solid #EBDCCB;
+  border-radius: 50%;
+  background-color: #FFFDF9;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-btn:hover {
+  background-color: #FAF5ED;
+}
+
+.carousel-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.carousel-btn.prev {
+  left: 16px;
+}
+
+.carousel-btn.next {
+  right: 16px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background-color: #FFFDF9;
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background-color: #B08968;
+}
+
+/* 區塊標題與促銷活動 */
+.section-block {
+  margin-top: 56px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: #7A6352;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.event-card {
+  background-color: #FFFDF9;
+  border: 1px solid #EBDCCB;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(74, 53, 37, 0.08);
+  transition: transform 0.25s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+}
+
+.event-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.event-card-body {
+  padding: 18px;
+}
+
+.event-tag {
+  display: inline-block;
+  font-size: 12px;
+  color: #B08968;
+  border: 1px solid #B08968;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+}
+
+.event-card-body h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.event-card-body p {
+  font-size: 14px;
+  color: #7A6352;
+}
+
+/* 頁尾 Footer */
+.site-footer {
+  margin-top: 64px;
+  padding: 40px 20px 24px;
+  background-color: #FFFDF9;
+  border-top: 1px solid #EBDCCB;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #EBDCCB;
+}
+
+.footer-brand {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer-brand p {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: normal;
+  color: #7A6352;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  color: #7A6352;
+}
+
+.footer-links a:hover {
+  color: #B08968;
+}
+
+.footer-bottom {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #7A6352;
+}
+
+/* 口味文字放大變色 */
+.flavor-highlight {
+  font-size: 24px;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.flavor-vanilla    { color: #b07d4f; }
+.flavor-chocolate  { color: #5c3a21; }
+.flavor-matcha     { color: #4f7746; }
+.flavor-hojicha    { color: #8c5a3c; }
+.flavor-fruit      { color: #c46d4e; }
+.flavor-strawberry { color: #b85c6b; }
+
+/* 平板版 */
+@media (max-width: 900px) {
+  .search-form input {
+    width: 100px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #FFFDF9;
+    border-bottom: 1px solid #EBDCCB;
+    box-shadow: 0 4px 16px rgba(74, 53, 37, 0.08);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .search-form {
+    display: none;
+  }
+
+  .carousel-slide img {
+    height: 280px;
+  }
+
+  .carousel-caption {
+    left: 16px;
+    right: 16px;
+    bottom: 28px;
+    padding: 12px 16px;
+  }
+
+  .carousel-caption h2 {
+    font-size: 18px;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

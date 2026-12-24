@@ -1,0 +1,135 @@
+/* 背景顯示貓咪邊框圖 */
+body {
+  min-height: 100vh; /*確保裝飾在最底下 */
+  background-color: #fbf6ef;
+  background-image: url("../images/login-bg-new.png"); 
+  background-repeat: no-repeat; 
+  background-position: bottom center; /* 裝飾在畫面最下方置中 */
+  background-size: 100% auto; 
+}
+
+
+main {
+  max-width: 650px;
+  margin: 36px auto;
+  padding: 24px;
+  background-color: #fffdf9;
+  border: 1px solid #ebdccb;
+  border-radius: 10px;
+}
+
+h1 {
+  display: inline-block;  
+  padding: 4px 6px;
+  margin-bottom: 16px;
+  border: 1px solid #d5c3ae;
+  border-radius: 6px;
+  background-color: #f6efe6;
+  color: #4a3525;
+}
+
+/* 登入中間的表單卡片 */
+.login-card {
+  max-width: 440px;
+  margin: 48px auto;
+  padding: 32px 36px;
+  border-radius: 20px;
+  border: 2px solid #d5c3ae;
+  background-color: white;
+  box-shadow: 0 12px 30px rgb(171, 170, 170);
+}
+
+/* 註冊中間的表單卡片 */
+.register-card {
+  max-width: 640px;
+}
+
+form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #4a3525;
+}
+
+form label input{
+    flex: 1;
+}
+
+form input {
+  width: 80%;
+  padding: 8px 15px;
+  margin-top: 4px;
+  border: 1px solid #d5c3ae;
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 18px;
+  background-color: #b08968;
+  color: #fffdf9;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+section {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ebdccb;
+}
+
+#msg {
+  margin-top: 10px;
+  color: #7a6352;
+}
+/* 登入／註冊表單底下的切換連結 */
+.switch {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #7a6352;
+}
+
+.switch a {
+  color: #4a3525;
+  font-weight: bold;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.switch a:hover {
+  color: #9a6b49;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 24px;  
+  margin-bottom: 0;
+  color: #7a6352;     
+  font-size: 18px;
+  font-style: italic;  
+  letter-spacing: 1px; /* 字距拉寬 */
+}
+
+.form-row {
+  display: flex;
+  gap: 16px; 
+}
+
+.form-row label {
+  flex: 1; /* 兩欄平分寬度(註冊頁面) */
+}
+
+.save{
+  display: block;
+  margin-left: auto;
+  margin-right: 0;
+  margin-top: 10px;
+}

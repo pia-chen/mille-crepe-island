@@ -1,0 +1,506 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #FAF5ED;
+  color: #4A3525;
+  margin: 0;
+}
+
+.cart-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* 兩階段頁籤 */
+.steps {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.step {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 10px;
+  border-radius: 20px;
+  background: #EBDCCB;
+  color: #7A6352;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.step:hover {
+  background: #dec8b2;
+}
+
+.step.active {
+  background: #B08968;
+  color: #fff;
+}
+
+.step-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0; /* 步驟條圖示設定：固定大小並避免與文字擠在一起時變形 */
+}
+
+/* 區塊卡片（拿掉實心外框，改用淡陰影＋留白） */
+.box {
+  background: #FFFDF9;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(74, 53, 37, 0.05);
+}
+
+.box h2 {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EBDCCB;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
+
+.sub-title {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: #B08968;
+  margin-left: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* 購物車商品 */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0e4d6;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item img {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.item-spec {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: #9A8473;
+}
+
+.item-price {
+  margin: 0;
+  color: #7A6352;
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #B08968;
+  background: #fff;
+  color: #4A3525;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.qty-btn:hover {
+  background: #EBDCCB;
+}
+
+.item-total {
+  min-width: 80px;
+  text-align: right;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.btn-del {
+  background: none;
+  border: none;
+  color: #9A8473;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.btn-del:hover {
+  color: #b84b3e;
+}
+
+/* 免運提示 */
+.free-ship-tip {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #FAF5ED;
+  color: #7A6352;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* 加購專區 */
+.addons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.addon-card {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #FAF5ED;
+  border-radius: 10px;
+}
+
+.addon-card img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.addon-info {
+  flex: 1;
+}
+
+.addon-info h3 {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+}
+
+.addon-info p {
+  margin: 0;
+  color: #7A6352;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+}
+
+.btn-add {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #B08968;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-add:hover {
+  background: #4A3525;
+  transform: scale(1.08);
+}
+
+/* 購物車表單（配送方式等） */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label,
+.cgroup label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.cgroup input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #EBDCCB;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #4A3525;
+  background: #fff;
+}
+
+/* 購買人資訊頁表單 */
+.cgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* 預設輸入框較短；窄螢幕時自動縮放 */
+.cgroup input {
+  width: min(100%, 340px);
+}
+
+/* 地址欄位加長 */
+.cgroupWide input {
+  width: 100%;
+  max-width: 640px;
+}
+
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.payments label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* 保存與配送提醒 */
+.cake-notice {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #EBDCCB;
+  font-size: 0.85rem;
+  color: #7A6352;
+  line-height: 1.6;
+}
+
+.cake-notice p {
+  margin: 2px 0;
+}
+
+/* 總金額列 */
+.total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFDF9;
+  border-radius: 12px;
+  padding: 18px 24px;
+  box-shadow: 0 4px 16px rgba(74, 53, 37, 0.05);
+}
+
+.total-bar p {
+  margin: 4px 0;
+  letter-spacing: 0.5px;
+}
+
+.total-text {
+  font-size: 1.15rem;
+}
+
+.btn-submit {
+  background: #4A3525;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 28px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: #B08968;
+}
+
+/* 購買人資訊頁標題列 */
+.info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EBDCCB;
+}
+
+.info-top h2 {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #4A3525;
+  font-size: 1.3rem;
+  padding: 4px 10px;
+  border: 1px solid #EBDCCB;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #FAF5ED;
+}
+
+.info-bottom {
+  text-align: right;
+  margin-top: 20px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-wrap: wrap;
+  }
+  .total-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 下單成功頁 */
+.success-header {
+  text-align: center;
+}
+
+.success-desc {
+  margin: 0 0 18px;
+  color: #7A6352;
+  line-height: 1.6;
+}
+
+.order-summary {
+  margin: 0 auto;
+  max-width: 380px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #FAF5ED;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.order-summary p {
+  margin: 0;
+}
+
+.order-status {
+  color: #B08968;
+  font-weight: bold;
+}
+
+/* 購買人資訊格線 */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.detail-grid p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.detail-wide {
+  grid-column: 1 / -1;
+}
+
+/* 商品明細 */
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0e4d6;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item-name {
+  margin: 0 0 4px;
+  font-weight: bold;
+}
+
+.order-item-spec {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9A8473;
+}
+
+.order-item-price {
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* 小計與總額 */
+.order-totals {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #EBDCCB;
+}
+
+.order-totals p {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  color: #7A6352;
+}
+
+.order-grand-total {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #4A3525;
+}
+
+.success-actions {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.btn-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+}

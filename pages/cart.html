@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>購物車</title>
+  <!-- 字體來源： Google Fonts--Noto Serif TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+  <header class="siteheader">
+    <nav class="navbar">
+      <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Logo">
+      <div class="nav-logo-text">
+        <span class="logo-one">千層島</span>
+        <span class="logo-two">Mille-Crêpe</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首頁</a></li>
+      <li><a href="member.html">會員資料</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main class="cart-container">
+    <!-- 結帳步驟條：直接點上方步驟就能在兩頁之間來回切換 -->
+    <div class="steps">
+      <!-- aria-current="page" 標示目前頁面 -->
+      <a href="cart.html" class="step active" aria-current="page">
+        <img src="../images/icons/numberone.png" alt="step 1" class="step-icon">
+        <span>購物車</span>
+      </a>
+      <a href="checkout-info.html" class="step">
+        <img src="../images/icons/numbertwo.png" alt="step 2" class="step-icon">
+        <span>購買人資訊</span>
+      </a>
+    </div>
+
+    <section class="box">
+      <h2>已選購商品 <span class="sub-title">Shopping Cart</span></h2>
+      <div id="cart-list"></div>
+      <p id="empty-msg" style="display: none;">還沒挑蛋糕喔，快去逛逛千層島！</p>
+      <p id="free-ship-tip" class="free-ship-tip"></p>
+    </section>
+
+    <section class="box">
+      <h2>加購專區 <span class="sub-title">Add-ons</span></h2>
+      <div class="addons">
+        <div class="addon-card">
+          <img src="../images/addons/candle.png" alt="造型蠟燭">
+          <div class="addon-info">
+            <h3>生日數字蠟燭（單支）</h3>
+            <p>NT$ 50</p>
+          </div>
+          <button type="button" class="btn-add" data-id="addon-1" data-name="生日數字蠟燭（單支）" data-price="50" data-spec="慶生加購" data-img="../images/addons/candle.png">+</button>
+        </div>
+
+        <div class="addon-card">
+          <img src="../images/addons/giftbox.png" alt="質感禮盒">
+          <div class="addon-info">
+            <h3>質感燙金禮盒（附提袋）</h3>
+            <p>NT$ 80</p>
+          </div>
+          <button type="button" class="btn-add" data-id="addon-2" data-name="質感燙金禮盒（附提袋）" data-price="80" data-spec="送禮包裝" data-img="../images/addons/giftbox.png">+</button>
+        </div>
+
+        <div class="addon-card">
+          <img src="../images/addons/party-hat.png" alt="生日帽">
+          <div class="addon-info">
+            <h3>派對生日帽（3入組）</h3>
+            <p>NT$ 60</p>
+          </div>
+          <button type="button" class="btn-add" data-id="addon-3" data-name="派對生日帽（3入組）" data-price="60" data-spec="慶生加購" data-img="../images/addons/party-hat.png">+</button>
+        </div>
+      </div>
+    </section>
+
+    <form action="checkout-info.html" method="get">
+      <section class="box" id="shipping-section">
+        <h2>配送與付款 <span class="sub-title">Shipping &amp; Payment</span></h2>
+
+        <div class="form-group">
+          <label for="shipping">物流選擇</label>
+          <select id="shipping" name="shipping">
+            <option value="delivery">黑貓低溫宅配（運費 $160，滿 $1,500 免運）</option>
+            <option value="express">當日快送（運費 $200）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>付款方式</label>
+          <div class="payments">
+            <label><input type="radio" name="payment" value="credit" checked> 信用卡</label>
+            <label><input type="radio" name="payment" value="linepay"> LINE Pay</label>
+            <label><input type="radio" name="payment" value="atm"> ATM 轉帳</label>
+            <label><input type="radio" name="payment" value="cod"> 貨到付款</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="note">備註</label>
+          <textarea id="note" name="note" rows="3" placeholder="生日蠟燭想拿幾號、需要幾組叉子可以先寫在這～"></textarea>
+        </div>
+
+        <div class="cake-notice">
+          <p>※ 千層蛋糕建議冷藏保存，3 日內食用完畢風味最佳。</p>
+          <p>※ 黑貓低溫宅配可能因路況略有延誤，慶生建議提早 1 天收貨。</p>
+        </div>
+      </section>
+
+      <div class="total-bar">
+        <div>
+          <p>商品小計：<span id="subtotal">$0</span></p>
+          <p>運費：<span id="shipping-fee">$160</span></p>
+          <p class="total-text">總金額：<strong id="total-price">$0</strong></p>
+        </div>
+        <button type="submit" class="btn-submit">下一步</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        千層島 Mille-Crêpe
+        <p>用一層層的手作溫度，牽起你的甜點日常。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="about.html">About</a>
+        <a href="https://www.instagram.com/yuucipe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 千層島 Mille-Crêpe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+</html>
