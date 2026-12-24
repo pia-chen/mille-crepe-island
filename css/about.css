@@ -101,8 +101,9 @@
 /* 4 位組員卡片：電腦版 2x2 排列 */
 .team-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;   /* 等分空間，寫兩次=左右均分兩欄 */
-  gap: 20px;                        
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 等分空間，避免長字撐歪 */
+  gap: 20px;
+  align-items: stretch;
 }
 
 /* 單張組員卡片：左邊放照片/名字，右邊放心得 */
@@ -111,11 +112,12 @@
   border-radius: 12px;
   padding: 20px;
   display: grid;
-  grid-template-columns: 130px 1fr; /* 左欄固定 130px，右欄佔滿剩下的空間 */
-  column-gap: 18px;                 
-  row-gap: 6px;                    
-  align-items: center;              
-  }
+  grid-template-columns: 130px minmax(0, 1fr); /* 左欄固定 130px，右欄佔滿剩下的空間 */
+  grid-template-rows: auto auto 1fr; /* 照片與名字緊貼，剩餘高度留給底部 */
+  column-gap: 18px;
+  row-gap: 6px;
+  align-items: start;
+}
 
 /* 圓形照片：左邊第 1 列 */
 .team-photo {
@@ -157,7 +159,10 @@
   line-height: 1.6;
   color: #7A6352;
   text-align: left;                 /* 靠左對齊*/
+  overflow-wrap: anywhere;
 }
+
+
 
 /* 手機版自動變回上下排 */
 /* 手機版皆使用AI輔助 */
@@ -175,5 +180,19 @@
 @media (max-width: 600px) {
   .team-grid {
     grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .team-note {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+    width: 100%;
   }
 }
