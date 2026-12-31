@@ -82,6 +82,21 @@
         </div>
       </div>
     </section>
+
+    <!-- 【新增】顧客留言板區塊 -->
+    <section id="guestbookSection" class="about-box">
+      <h2>島民留言板 <span class="sub-title">Islander Guestbook</span></h2>
+
+      <form id="guestbookForm">
+        <input type="text" id="guestName" placeholder="暱稱(例如:愛吃抹茶的貓)" required>
+        <textarea id="guestMessage" rows="3" placeholder="想跟橘貓島主說的話..." required></textarea>
+        <button type="submit">送出留言🐾</button>
+      </form>
+
+      <div id="guestbookList">
+        <p id="emptyGuestbook">目前還沒有留言，快來當第一位上島留言的島民吧!</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -98,7 +113,13 @@
     </div>
     <div class="footer-bottom">
       <p>Copyright © 2026 千層島 Mille-Crêpe. All rights reserved.</p>
+      <!-- 【新增】訪客計數器 -->
+      <p class="visit-counter">累積訪客：<span id="visitCount">1</span> 人</p>
     </div>
   </footer>
+
+  <!-- 【新增】留言板與訪客計數器 -->
+  <script src="../js/guestbook.js"></script>
+  <script src="../js/counter.js"></script>
 </body>
 </html>
