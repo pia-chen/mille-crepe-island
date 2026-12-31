@@ -118,6 +118,8 @@
       </div>
 
       <div id="product-grid" class="product-grid"></div>
+      <!-- 【新增】搜尋無結果提示，預設隱藏，由 search.js 控制顯示 -->
+      <p id="noResult" style="display: none;">找不到符合的商品喔！</p>
     </section>
 
   </main>
@@ -137,6 +139,8 @@
     </div>
     <div class="footer-bottom">
       <p>Copyright © 2026 千層島 Mille-Crêpe. All rights reserved.</p>
+      <!-- 【新增】訪客計數器，交接後由後端改接資料庫真實總數 -->
+      <p class="visit-counter">累積訪客：<span id="visitCount">1</span> 人</p>
     </div>
   </footer>
 
@@ -144,5 +148,8 @@
   <script src="js/products.js"></script>
   <script src="js/filter.js"></script>
   <script src="js/main.js"></script>
+  <!-- 【新增】搜尋功能與訪客計數器 -->
+  <script src="js/search.js"></script>
+  <script src="js/counter.js"></script>
 </body>
 </html>
