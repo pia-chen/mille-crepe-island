@@ -70,6 +70,10 @@ function renderProducts(category) {
     var categoryText = item.categoryName ? item.categoryName : item.category;
     var imgSrc = item.front ? item.front : FALLBACK_IMG;
 
+    // 庫存顯示文字（沒填 stock 時預設 10；為 0 顯示已售完）
+    var stock = (typeof item.stock === "number") ? item.stock : 10;
+    var stockText = stock > 0 ? ("剩餘庫存：" + stock + " 份") : "已售完";
+
     html = html +
       '<article class="product-card">' +
         '<a href="pages/product-detail.html?id=' + item.id + '" class="product-img-wrap">' +
@@ -80,6 +84,7 @@ function renderProducts(category) {
           '<span class="product-category">' + categoryText + '</span>' +
           '<h3>' + titleHtml + '</h3>' +
           '<p>' + desc + '</p>' +
+          '<p class="product-stock">' + stockText + '</p>' +
           '<div class="product-card-bottom">' +
             '<span class="price">NT$ ' + item.price + '</span>' +
             '<a class="detail-link" href="pages/product-detail.html?id=' + item.id + '">查看商品 →</a>' +

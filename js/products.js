@@ -17,6 +17,7 @@ var PRODUCTS = [
     layers: "images/cakes/vanilla-layers.png",
     layerNotes: ["焦香蛋皮", "香草生乳卡士達", "24 層薄餅皮", "中澤鮮奶油", "金黃底層"],
     rating: 4.8,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   },
   {
@@ -36,6 +37,7 @@ var PRODUCTS = [
     layers: "images/cakes/chocolate-layers.png",
     layerNotes: ["可可焦香蛋皮", "黑巧生乳卡士達", "24 層可可餅皮", "絲絨鮮奶油", "深焙底層"],
     rating: 4.7,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   },
   {
@@ -55,6 +57,7 @@ var PRODUCTS = [
     layers: "images/cakes/matcha-layers.png",
     layerNotes: ["抹茶蛋皮", "抹茶生乳卡士達", "24 層抹茶餅皮", "抹茶鮮奶油", "茶香底層"],
     rating: 4.9,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   },
   {
@@ -74,6 +77,7 @@ var PRODUCTS = [
     layers: "images/cakes/hojicha-layers.png",
     layerNotes: ["焙茶蛋皮", "焙茶生乳卡士達", "24 層焙茶餅皮", "焙茶鮮奶油", "焙香底層"],
     rating: 4.8,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   },
   {
@@ -93,6 +97,7 @@ var PRODUCTS = [
     layers: "images/cakes/fruit-layers.png",
     layerNotes: ["焦香蛋皮", "香草生乳卡士達", "24 層薄餅皮", "綜合果丁奶霜", "金黃底層"],
     rating: 4.8,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   },
   {
@@ -112,6 +117,7 @@ var PRODUCTS = [
     layers: "images/cakes/strawberry-layers.png",
     layerNotes: ["奶香蛋皮", "草莓生乳卡士達", "24 層薄餅皮", "草莓鮮奶油", "金黃底層"],
     rating: 4.9,
+    stock: 12, // 新增：剩餘庫存數量
     reviews: []
   }
 ];
