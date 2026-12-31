@@ -95,6 +95,13 @@
   color: #4A3525;
 }
 
+/*新增*/
+.detail-link.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
 /* 手機版皆使用AI輔助 */
 @media (max-width: 900px) {
   .product-grid {
