@@ -74,6 +74,11 @@ function renderProducts(category) {
     var stock = (typeof item.stock === "number") ? item.stock : 10;
     var stockText = stock > 0 ? ("剩餘庫存：" + stock + " 份") : "已售完";
 
+    // 新增：庫存為 0 時改成不能點的按鈕
+    var linkHtml = stock > 0
+      ? '<a class="detail-link" href="pages/product-detail.html?id=' + item.id + '">查看商品 →</a>'
+      : '<span class="detail-link disabled" aria-disabled="true">已售完</span>';
+
     html = html +
       '<article class="product-card">' +
         '<a href="pages/product-detail.html?id=' + item.id + '" class="product-img-wrap">' +
@@ -87,7 +92,7 @@ function renderProducts(category) {
           '<p class="product-stock">' + stockText + '</p>' +
           '<div class="product-card-bottom">' +
             '<span class="price">NT$ ' + item.price + '</span>' +
-            '<a class="detail-link" href="pages/product-detail.html?id=' + item.id + '">查看商品 →</a>' +
+            linkHtml +
           '</div>' +
         '</div>' +
       '</article>';
