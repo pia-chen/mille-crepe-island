@@ -97,7 +97,7 @@ var PRODUCTS = [
     layers: "images/cakes/fruit-layers.png",
     layerNotes: ["焦香蛋皮", "香草生乳卡士達", "24 層薄餅皮", "綜合果丁奶霜", "金黃底層"],
     rating: 4.8,
-    stock: 12, // 新增：剩餘庫存數量
+    stock: 0, // 新增：剩餘庫存數量
     reviews: []
   },
   {
