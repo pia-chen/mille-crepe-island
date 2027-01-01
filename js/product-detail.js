@@ -8,7 +8,7 @@ var productId = params.get("id") || "vanilla";
 var product = null;
 // 整合更動：原本在 API 回傳前就從 PRODUCTS 找商品，因此首次載入時 product 會是 null：
 // var hasProducts = typeof PRODUCTS !== "undefined" && PRODUCTS && PRODUCTS.length > 0;
-// 接著依 productId 從 PRODUCTS 找商品的那段程式移到下方 PRODUCTS_READY.then 裡執行。
+// 接著依 productId 從 PRODUCTS 找商品的那段程式移到下方 initializeDetail 裡執行。
 
 var detailRoot = document.getElementById("product-detail");
 var selectedRating = 5;
@@ -439,35 +439,50 @@ function setupReviewForm() {
   });
 }
 
-// 整合更動：配合後端非同步載入，等 PRODUCTS_READY 完成後再找商品並渲染
-syncCartBadgeFromStorage();
+// 整合更動：原本在底部直接呼叫 renderDetail 等函式，資料尚未回來時 product 是 null。
+// 現在同時處理「資料已經載入」和「稍後才載入」兩種情況。
+var detailInitialized = false;
 
-function initProductDetail() {
-  var hasProducts = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) && PRODUCTS.length > 0;
-  if (!hasProducts) {
-    if (detailRoot) detailRoot.innerHTML = "<p>商品資料載入失敗，請重新整理頁面。</p>";
-    return;
-  }
+function initializeDetail(items) {
+  if (detailInitialized) return;
+  detailInitialized = true;
 
-  for (var p = 0; p < PRODUCTS.length; p = p + 1) {
-    if (PRODUCTS[p].id === productId) {
-      product = PRODUCTS[p];
+  var list = Array.isArray(items) ? items : [];
+
+  for (var p = 0; p < list.length; p = p + 1) {
+    if (String(list[p].id) === productId) {
+      product = list[p];
       break;
     }
   }
+  if (!product && list.length > 0) {
+    product = list[0];
+  }
+
   if (!product) {
-    product = PRODUCTS[0];
+    if (detailRoot) detailRoot.innerHTML = "<p>目前沒有可顯示的商品。</p>";
+    return;
   }
 
   renderDetail();
   renderReviews();
   setupReviewForm();
+  syncCartBadgeFromStorage();
 }
 
-if (typeof PRODUCTS_READY !== "undefined" && PRODUCTS_READY && typeof PRODUCTS_READY.then === "function") {
-  PRODUCTS_READY.then(initProductDetail).catch(function () {
-    if (detailRoot) detailRoot.innerHTML = "<p>商品資料載入失敗，請重新整理頁面。</p>";
-  });
+var hasProductsNow = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) && PRODUCTS.length > 0;
+
+if (hasProductsNow) {
+  initializeDetail(PRODUCTS);
 } else {
-  initProductDetail();
+  syncCartBadgeFromStorage();
+  window.addEventListener("productsLoaded", function (event) {
+    var detailData = event && event.detail;
+    initializeDetail(detailData || (typeof PRODUCTS !== "undefined" ? PRODUCTS : []));
+  }, { once: true });
+  window.addEventListener("productsLoadError", function () {
+    if (detailRoot) {
+      detailRoot.innerHTML = "<p>商品資料載入失敗，請確認 API 連線後重新整理。</p>";
+    }
+  }, { once: true });
 }
