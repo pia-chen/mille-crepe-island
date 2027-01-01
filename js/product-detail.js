@@ -3,22 +3,12 @@
 var CART_KEY = "mille_island_cart";
 var REVIEW_KEY = "milleIslandReviews";
 
-var hasProducts = typeof PRODUCTS !== "undefined" && PRODUCTS && PRODUCTS.length > 0;
 var params = new URLSearchParams(window.location.search);
 var productId = params.get("id") || "vanilla";
 var product = null;
-
-if (hasProducts) {
-  for (var p = 0; p < PRODUCTS.length; p = p + 1) {
-    if (PRODUCTS[p].id === productId) {
-      product = PRODUCTS[p];
-      break;
-    }
-  }
-  if (!product) {
-    product = PRODUCTS[0];
-  }
-}
+// 整合更動：原本在 API 回傳前就從 PRODUCTS 找商品，因此首次載入時 product 會是 null：
+// var hasProducts = typeof PRODUCTS !== "undefined" && PRODUCTS && PRODUCTS.length > 0;
+// 接著依 productId 從 PRODUCTS 找商品的那段程式移到下方 PRODUCTS_READY.then 裡執行。
 
 var detailRoot = document.getElementById("product-detail");
 var selectedRating = 5;
@@ -449,7 +439,35 @@ function setupReviewForm() {
   });
 }
 
-renderDetail();
-renderReviews();
-setupReviewForm();
+// 整合更動：配合後端非同步載入，等 PRODUCTS_READY 完成後再找商品並渲染
 syncCartBadgeFromStorage();
+
+function initProductDetail() {
+  var hasProducts = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) && PRODUCTS.length > 0;
+  if (!hasProducts) {
+    if (detailRoot) detailRoot.innerHTML = "<p>商品資料載入失敗，請重新整理頁面。</p>";
+    return;
+  }
+
+  for (var p = 0; p < PRODUCTS.length; p = p + 1) {
+    if (PRODUCTS[p].id === productId) {
+      product = PRODUCTS[p];
+      break;
+    }
+  }
+  if (!product) {
+    product = PRODUCTS[0];
+  }
+
+  renderDetail();
+  renderReviews();
+  setupReviewForm();
+}
+
+if (typeof PRODUCTS_READY !== "undefined" && PRODUCTS_READY && typeof PRODUCTS_READY.then === "function") {
+  PRODUCTS_READY.then(initProductDetail).catch(function () {
+    if (detailRoot) detailRoot.innerHTML = "<p>商品資料載入失敗，請重新整理頁面。</p>";
+  });
+} else {
+  initProductDetail();
+}
