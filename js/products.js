@@ -1,3 +1,5 @@
+// 整合更動：原本前後端未串接時使用的靜態商品資料表（保留註解供交接對照）
+/*
 // 千層島 6 款商品統一資料表（首頁、詳情頁與購物車共用）
 var PRODUCTS = [
   {
@@ -121,3 +123,49 @@ var PRODUCTS = [
     reviews: []
   }
 ];
+*/
+
+// 整合更動：改由後端 APIproducts.jsp 非同步載入商品資料
+var PRODUCTS = [];
+
+// 原本寫死的 API 路徑（保留供對照）：
+// var PRODUCTS_READY = fetch("/final_page/APIproducts.jsp")
+var scriptBase = (document.currentScript && document.currentScript.src)
+  ? document.currentScript.src
+  : window.location.href;
+var PRODUCT_API_URL = new URL("../../APIproducts.jsp", scriptBase).href;
+
+var PRODUCTS_READY = fetch(PRODUCT_API_URL)
+  .then(function (response) {
+    if (!response.ok) {
+      throw new Error("載入商品失敗，HTTP 狀態碼：" + response.status);
+    }
+    return response.json();
+  })
+  .then(function (data) {
+    if (Array.isArray(data)) {
+      PRODUCTS = data;
+    } else if (data && Array.isArray(data.products)) {
+      PRODUCTS = data.products;
+    } else if (data && Array.isArray(data.data)) {
+      PRODUCTS = data.data;
+    } else {
+      PRODUCTS = [];
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("productsLoaded", {
+        detail: PRODUCTS
+      })
+    );
+    return PRODUCTS;
+  })
+  .catch(function (error) {
+    console.error("讀取 APIproducts.jsp 發生錯誤：", error);
+    window.dispatchEvent(
+      new CustomEvent("productsLoadError", {
+        detail: error
+      })
+    );
+    throw error;
+  });
