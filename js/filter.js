@@ -35,7 +35,7 @@ function highlightFlavor(name) {
 
 // 渲染首頁商品卡片
 function renderProducts(category) {
-  if (!productGrid || typeof PRODUCTS === "undefined") {
+  if (!productGrid || typeof PRODUCTS === "undefined" || !Array.isArray(PRODUCTS)) {
     return;
   }
 
@@ -70,11 +70,11 @@ function renderProducts(category) {
     var categoryText = item.categoryName ? item.categoryName : item.category;
     var imgSrc = item.front ? item.front : FALLBACK_IMG;
 
-    // 庫存顯示文字（沒填 stock 時預設 10；為 0 顯示已售完）
+    // 整合更動：依 stock 顯示剩餘份數或已售完
     var stock = (typeof item.stock === "number") ? item.stock : 10;
     var stockText = stock > 0 ? ("剩餘庫存：" + stock + " 份") : "已售完";
 
-    // 新增：庫存為 0 時改成不能點的按鈕
+    // 整合更動：庫存為 0 時停用連結，避免點進售完商品
     var linkHtml = stock > 0
       ? '<a class="detail-link" href="pages/product-detail.html?id=' + item.id + '">查看商品 →</a>'
       : '<span class="detail-link disabled" aria-disabled="true">已售完</span>';
@@ -112,5 +112,20 @@ for (var k = 0; k < filterButtons.length; k = k + 1) {
   });
 }
 
-// 預設顯示全部商品
-renderProducts("all");
+// 整合更動：配合後端非同步載入，依目前選取分類渲染或顯示載入／失敗狀態
+function renderActiveCategory() {
+  var activeButton = document.querySelector(".filter-btn.active");
+  renderProducts(activeButton ? activeButton.dataset.category : "all");
+}
+
+if (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) && PRODUCTS.length > 0) {
+  renderActiveCategory();
+} else {
+  if (productGrid) productGrid.innerHTML = "<p>商品載入中⋯⋯</p>";
+  window.addEventListener("productsLoaded", renderActiveCategory, { once: true });
+  window.addEventListener("productsLoadError", function () {
+    if (productGrid) {
+      productGrid.innerHTML = "<p>商品資料載入失敗，請重新整理頁面。</p>";
+    }
+  }, { once: true });
+}
