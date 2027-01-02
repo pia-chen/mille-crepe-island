@@ -1,3 +1,4 @@
+//純前端 DOM 操作
 // 抓出留言表單、輸入框與顯示列表
 const guestbookForm = document.getElementById('guestbookForm');
 const guestName = document.getElementById('guestName');
