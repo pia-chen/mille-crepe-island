@@ -21,13 +21,28 @@ var defaultCart = [
     img: "../images/cakes/matcha-front.png"
   }
 ];
-*/
+
 
 function loadCart() {
   var raw = localStorage.getItem(CART_KEY);
   if (!raw) {
     localStorage.setItem(CART_KEY, JSON.stringify(defaultCart));
     return defaultCart;
+  }
+  if (raw.charAt(0) !== "[") {
+    return [];
+  }
+  var parsed = JSON.parse(raw);
+  if (!parsed || parsed.length === undefined) {
+    return [];
+  }
+  return parsed;
+}
+*/
+function loadCart() {
+  var raw = localStorage.getItem(CART_KEY);
+  if (!raw) {
+    return [];
   }
   if (raw.charAt(0) !== "[") {
     return [];
