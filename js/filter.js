@@ -108,6 +108,13 @@ for (var k = 0; k < filterButtons.length; k = k + 1) {
       filterButtons[m].classList.remove("active");
     }
     this.classList.add("active");
+
+    // 整合更動：切分類時清空搜尋欄並隱藏無結果提示，避免跟 search.js 狀態打架
+    var searchInputEl = document.getElementById("searchInput");
+    var noResultEl = document.getElementById("noResult");
+    if (searchInputEl) searchInputEl.value = "";
+    if (noResultEl) noResultEl.style.display = "none";
+
     renderProducts(this.dataset.category);
   });
 }
