@@ -1,6 +1,7 @@
 //所有js檔皆有請AI協助防呆
 var CART_KEY = "mille_island_cart";
 
+/*
 // 2 筆預設測試假資料（只有第一次沒存過購物車時才用）
 var defaultCart = [
   {
@@ -20,6 +21,7 @@ var defaultCart = [
     img: "../images/cakes/matcha-front.png"
   }
 ];
+*/
 
 function loadCart() {
   var raw = localStorage.getItem(CART_KEY);
@@ -36,6 +38,7 @@ function loadCart() {
   }
   return parsed;
 }
+
 
 var cart = loadCart();
 var freeShipLimit = 1500; // 滿 1500 免運
