@@ -133,3 +133,21 @@ section {
   margin-right: 0;
   margin-top: 10px;
 }
+
+/* 手機版保底：覆蓋 style.css 在 768px 以下隱藏導覽列的設定，確保會員頁能直接點選「首頁／會員資料」 */
+@media (max-width: 768px) {
+  .nav-links {
+    display: flex !important;          /* 強制維持橫排顯示，不被 style.css 的 display: none 蓋掉 */
+    position: static !important;         /* 取消手機版下拉定位，回到正常文件流 */
+    flex-direction: row !important;      /* 連結改回橫向排列，避免直向撐高導覽列 */
+    padding: 0 !important;               /* 清除手機版下拉選單的內距 */
+    gap: 14px !important;                /* 保留連結間距，避免誤觸 */
+    background-color: transparent !important; /* 移除下拉面板底色 */
+    border-bottom: none !important;      /* 移除下拉面板底線 */
+    box-shadow: none !important;         /* 移除下拉面板陰影 */
+  }
+
+  .hamburger {
+    display: none !important;            /* 會員頁不需要漢堡選單按鈕，直接隱藏避免重複 */
+  }
+}
