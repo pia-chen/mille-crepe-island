@@ -1,5 +1,5 @@
-// 整合更動：原本前後端未串接時使用的靜態商品資料表（保留註解供交接對照）
-/*
+// 原本前後端未串接時使用的靜態商品資料表
+
 // 千層島 6 款商品統一資料表（首頁、詳情頁與購物車共用）
 var PRODUCTS = [
   {
@@ -123,8 +123,8 @@ var PRODUCTS = [
     reviews: []
   }
 ];
-*/
 
+/*
 // 整合更動：改由後端 APIproducts.jsp 非同步載入商品資料
 var PRODUCTS = [];
 
@@ -169,3 +169,4 @@ var PRODUCTS_READY = fetch(PRODUCT_API_URL)
     );
     throw error;
   });
+  */
