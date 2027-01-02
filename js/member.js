@@ -11,13 +11,13 @@ function showMemberMsg(text) {
 if (loginForm) {
   loginForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    showMemberMsg("已送出登入資料（前端測試）");
+    showMemberMsg("已送出登入資料（靜態展示模式）");
   });
 }
 
 if (registerForm) {
   registerForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    showMemberMsg("已送出註冊資料（前端測試）");
+    showMemberMsg("已送出註冊資料（靜態展示模式）");
   });
 }
